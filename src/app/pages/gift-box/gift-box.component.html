@@ -1,0 +1,39 @@
+<div
+  class="h-screen flex flex-col justify-center items-center bg-gradient-to-b from-pink-400 to-red-500 relative overflow-hidden"
+>
+  <!-- Hộp quà -->
+  <div class="box-container relative w-96 h-96 mx-auto">
+    <img src="assets/box.png" class="box absolute bottom-0 w-full z-10" />
+    <img
+      src="assets/box-lid.png"
+      class="box-lid absolute w-full z-20 transition-transform duration-1000 origin-bottom"
+      [ngClass]="{ 'animate-lid': lidOpened }"
+    />
+  </div>
+
+  <!-- Bong bóng & hoa giấy -->
+  <ng-lottie
+    *ngIf="lidOpened"
+    [options]="confettiOptions"
+    class="absolute top-0 left-0 w-full h-full"
+  ></ng-lottie>
+
+  <!-- Chuyển tiếp -->
+  <div *ngIf="lidOpened" class="text-white text-4xl animate-fadeIn text-center">
+    <p class="typing-text h-[44px]" (animationend)="onTextAnimationEnd()">
+      Chúc mừng sinh nhật em yêu! Tâm Như 💖
+    </p>
+    <button
+      (click)="goToMessage()"
+      class="my-button bg-white text-black px-5 py-2 rounded-full shadow z-1 mt-4"
+      *ngIf="showButton"
+    >
+      Xem lời chúc
+    </button>
+  </div>
+
+  <!-- Nhạc nền -->
+  <!-- <audio #bgMusic autoplay loop>
+    <source src="assets/background-music.mp3" type="audio/mpeg" />
+  </audio> -->
+</div>

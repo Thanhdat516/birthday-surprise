@@ -1,0 +1,46 @@
+<section
+  *ngIf="!countdownFinished"
+  class="countdown-section relative h-screen flex flex-col justify-center items-center text-center overflow-hidden"
+>
+  <!-- Lớp làm tối nhẹ nền -->
+  <div class="overlay absolute inset-0 bg-black bg-opacity-20 z-0"></div>
+  <div class="heart-rain z-0 pointer-events-none">
+    <div
+      class="heart"
+      *ngFor="let h of hearts"
+      [ngStyle]="{
+        left: h.left + '%',
+        animationDelay: h.delay + 's',
+        animationDuration: h.duration + 's'
+      }"
+    ></div>
+  </div>
+  <!-- Nội dung đếm ngược -->
+  <div class="z-10 relative">
+    <p class="countdown-title mb-6">⏳ Đếm ngược tới khoảnh khắc đặc biệt ✨</p>
+    <div
+      class="romantic-countdown flex justify-center items-center space-x-6 text-7xl font-bold tracking-widest"
+    >
+      <div class="time-box">{{ timeLeft.hours }}</div>
+      <div class="colon">:</div>
+      <div class="time-box">{{ timeLeft.minutes }}</div>
+      <div class="colon">:</div>
+      <div class="time-box">{{ timeLeft.seconds }}</div>
+    </div>
+  </div>
+</section>
+<div
+  *ngIf="countdownFinished"
+  class="h-screen flex flex-col justify-center items-center bg-gradient-to-b from-purple-600 to-pink-500 text-white text-center"
+>
+  <h1 class="text-3xl md:text-5xl font-bold mb-6 animate-pulse">
+    Có một món quà đặc biệt dành cho em...
+  </h1>
+  <button
+    *ngIf="canOpenGift"
+    (click)="goToGift()"
+    class="bg-yellow-300 hover:bg-yellow-400 text-black px-6 py-3 rounded-full shadow-xl text-lg animate-bounce"
+  >
+    🎁 Mở Quà
+  </button>
+</div>

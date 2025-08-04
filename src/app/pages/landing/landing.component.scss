@@ -1,0 +1,182 @@
+.countdown-section {
+  background: linear-gradient(135deg, #ffb6c1, #fbc2eb, #a18cd1);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+  position: relative;
+  color: #fff;
+}
+
+.overlay {
+  z-index: 0;
+}
+
+.countdown-title {
+  font-family: 'Segoe Script', cursive;
+  font-size: 2rem;
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6),
+    0 0 20px rgba(255, 105, 180, 0.6);
+  animation: softGlow 2.5s ease-in-out infinite alternate;
+}
+
+.romantic-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9),
+    0 0 25px rgba(255, 182, 193, 0.8);
+}
+
+.time-box {
+  padding: 0.4rem 0.8rem;
+  min-width: 60px;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 0.75rem;
+  box-shadow: 0 0 12px rgba(255, 105, 180, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatUpDown 3s ease-in-out infinite;
+}
+
+.colon {
+    font-size: 2.5rem;
+    margin: 0 0.3rem;
+    animation: pulse 1.5s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes softGlow {
+  0% {
+    text-shadow: 0 0 5px #fff;
+  }
+
+  100% {
+    text-shadow: 0 0 20px #fff;
+  }
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes floatUpDown {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.heart-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+
+  // tạo 15 trái tim
+  &::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: generateHearts 1s steps(1) infinite;
+  }
+}
+
+@keyframes generateHearts {
+  0% {
+    content: '';
+  }
+}
+
+// mỗi trái tim là 1 div tạo động
+.heart-rain::after {
+  content: '';
+  position: absolute;
+  animation: none;
+}
+
+.heart {
+  position: absolute;
+  top: -10%;
+  width: 20px;
+  height: 20px;
+  background-color: pink;
+  transform: rotate(45deg);
+  animation: fall 6s linear infinite;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: pink;
+    border-radius: 50%;
+  }
+
+  &::before {
+    top: -10px;
+    left: 0;
+  }
+
+  &::after {
+    top: 0;
+    left: -10px;
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100px) rotate(45deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(60deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+// 🎯 Custom từng trái tim bằng JS hoặc Angular Template (ở dưới)

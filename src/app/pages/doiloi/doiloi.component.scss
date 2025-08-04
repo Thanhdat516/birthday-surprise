@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+.intro-screen {
+  background-color: black;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.intro-image-wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.intro-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenburnsZoom 12s ease-in-out forwards;
+  transform-origin: center;
+  filter: brightness(0.9) contrast(1.1);
+}
+
+@keyframes kenburnsZoom {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  100% {
+    transform: scale(1.08) translateY(-10px);
+  }
+}
+
+.intro-text {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9),
+    0 0 20px rgba(255, 105, 180, 0.5),
+    0 0 30px rgba(255, 192, 203, 0.4);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Ảnh intro */
+.fade-out {
+  animation: fadeOutZoom 1s ease forwards;
+}
+
+@keyframes fadeOutZoom {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+.notebook-wrapper {
+  background: linear-gradient(135deg, #ffb6c1, #ffd6e8, #ffccdd);
+  animation: gradientFlow 15s ease infinite;
+  background-size: 300% 300%;
+  font-family: 'Patrick Hand', cursive;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.notebook {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(255, 105, 180, 0.2);
+  background-color: #fff;
+}
+
+.notebook-left {
+  position: relative;
+  background-color: #fff0f5;
+}
+.main-photo-wrapper {
+  position: relative;
+  background: #fff0f5;
+  padding: 12px;
+  border-radius: 16px;
+  border: 3px dashed #ff99cc;
+  box-shadow: 0 8px 24px rgba(255, 105, 180, 0.3);
+  width: 80%;
+  animation: floatPhoto 8s ease-in-out infinite alternate;
+}
+
+.main-photo {
+  width: 100%;
+  border-radius: 12px;
+  max-height: 514px;
+  object-fit: cover;
+  filter: brightness(1.05) contrast(1.1);
+}
+
+.mini-photo-wrapper {
+  position: absolute;
+  transform: rotate(-8deg);
+  animation: floatMini 6s ease-in-out infinite alternate;
+  transition: transform 0.5s;
+}
+
+.mini-photo-wrapper:hover {
+  transform: scale(1.05) rotate(-6deg);
+}
+
+.mini-photo {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid #ffc0cb;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  background-color: #fff;
+}
+
+.notebook-right {
+  position: relative;
+  background-color: #fff;
+  font-family: 'Patrick Hand', cursive;
+  overflow-y: auto;
+}
+
+.lines {
+  background-image: repeating-linear-gradient(to bottom,
+      #ffecf2 0,
+      #ffecf2 1px,
+      transparent 32px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.notebook-line {
+  color: #5a2d41;
+  font-size: 1.25rem;
+  white-space: pre-wrap;
+  z-index: 1;
+  position: relative;
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cursor {
+  display: inline-block;
+  width: 1ch;
+  animation: blink 1s step-start infinite;
+  color: #ff80ab;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInSlow {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInSlow {
+  animation: fadeInSlow 1.2s ease-out;
+}
+
+.main-photo-wrapper {
+    position: relative;
+    padding: 12px;
+    border: 3px dashed #ff69b4;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(255, 105, 180, 0.3);
+    animation: floatPhoto 6s ease-in-out infinite alternate;
+    width: 80%;
+    background: linear-gradient(135deg, #ffe6f0, #ffe4ec);
+}
+
+.main-photo {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  filter: brightness(1.05) contrast(1.1);
+}
+
+@keyframes floatPhoto {
+  0% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  100% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+.heart-sticker {
+  width: 32px;
+  position: absolute;
+  animation: popHeart 2s ease infinite alternate;
+  transform: rotate(-10deg);
+}
+
+@keyframes popHeart {
+  0% {
+      transform: scale(1) rotate(-10deg);
+    }
+  
+    50% {
+      transform: scale(1.2) rotate(-5deg);
+    }
+  
+    100% {
+      transform: scale(1) rotate(-10deg);
+    }
+}
+
+@keyframes floatMini {
+  0% {
+    transform: rotate(-8deg) translateY(0);
+  }
+
+  100% {
+    transform: rotate(-6deg) translateY(-5px);
+  }
+}

@@ -1,0 +1,108 @@
+.animate-lid {
+  animation: lidOpen 1.5s ease-out forwards;
+}
+
+@keyframes lidOpen {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  40% {
+    transform: rotate(0deg) translateY(-20px);
+  }
+
+  100% {
+    transform: rotate(-90deg) translateY(-20px) translateX(180px);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.confetti-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none; // để click xuyên qua confetti
+}
+
+.box-container {
+  .box {
+
+  }
+  .box-lid {
+    bottom: 50px;
+    left: 3px;
+  }
+}
+
+.typing-text {
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid pink; // Tùy chọn tạo hiệu ứng con trỏ
+  animation: typing 3s steps(30) forwards, blink 0.5s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.my-button {
+  position: relative; // hoặc absolute/fixed nếu cần
+  z-index: 1;
+  padding: 12px 36px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4081, #ff80ab);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.my-button {
+  opacity: 0;
+  transform: scale(0.8) translateY(20px);
+  animation: buttonFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes buttonFadeIn {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

@@ -1,0 +1,236 @@
+.message-title {
+  font-size: 2rem;
+  text-align: center;
+  font-weight: bold;
+  max-width: 90vw;
+  margin: 0 auto 1.5rem auto;
+  color: #ffffff;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.message-wrapper {
+  background: linear-gradient(to bottom right, #ffb6c1, #ffe4e1, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  position: relative;
+  color: #fff;
+}
+
+.birthday-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.5s ease-in-out;
+}
+
+.birthday-content {
+  font-size: 1.25rem;
+  line-height: 1.75;
+  white-space: pre-line; // giữ xuống dòng thủ công nếu có
+  overflow-wrap: break-word;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0 1rem;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInSlow {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeInSlow {
+  animation: fadeInSlow 2s ease-out;
+}
+
+.animate-typing {
+  animation: typingEffect 4s steps(40, end);
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+@keyframes typingEffect {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.fade-line {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInLine 1.4s ease-out forwards;
+  margin-bottom: 1rem;
+}
+
+@keyframes fadeInLine {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.balloon-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 30px;
+  height: 40px;
+  border-radius: 50% 50% 45% 45%;
+  background-color: randomColor();
+  animation: floatUp 8s linear infinite;
+  opacity: 0.8;
+}
+
+// Random positions & delays
+.balloon:nth-child(1) { 
+  left: 10%;
+  animation-delay: 0s;
+  background: #ffb6c1;
+}
+
+.balloon:nth-child(2) {
+  left: 25%;
+  animation-delay: 2s;
+  background: #ffd700;
+}
+
+.balloon:nth-child(3) {
+  left: 40%;
+  animation-delay: 1s;
+  background: #87ceeb;
+}
+
+.balloon:nth-child(4) {
+  left: 60%;
+  animation-delay: 3s;
+  background: #98fb98;
+}
+
+.balloon:nth-child(5) {
+  left: 75%;
+  animation-delay: 1.5s;
+  background: #ff69b4;
+}
+
+.balloon:nth-child(6) {
+  left: 85%;
+  animation-delay: 3.5s;
+  background: #c0700f;
+}
+
+.balloon:nth-child(7) {
+  left: 38%;
+  animation-delay: 3s;
+  background: #ca0f0f;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-110vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.continue-button {
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+  animation: pulseHeart 2.5s infinite alternate ease-in-out;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.continue-button::after {
+  content: '✨';
+  position: absolute;
+  right: 16px;
+  top: 10px;
+  font-size: 1rem;
+  opacity: 0.7;
+  animation: sparkle 2s infinite ease-in-out;
+}
+
+@keyframes pulseHeart {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(255, 182, 193, 0.6);
+  }
+
+  to {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.8);
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 0.5;
+    transform: rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: rotate(15deg) scale(1.2);
+  }
+
+  100% {
+    opacity: 0.5;
+    transform: rotate(-15deg) scale(1);
+  }
+}
+
+.animate-fadeInDelay {
+  animation: fadeInUp 1.5s ease-out forwards;
+  animation-delay: 1s;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
